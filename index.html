@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-book-open"></i>
+                <div>
+                    <h2>PYU</h2>
+                    <span>UNIVERSITY</span>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <ul>
+                    <li>
+                        <a href="#" class="active">
+                            <i class="fa-solid fa-house"></i>
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-users"></i>
+                            Sinh viên
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-laptop"></i>
+                            Lớp học
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                            Điểm danh
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-chart-line"></i>
+                            Báo cáo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-gear"></i>
+                            Cài đặt
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="logout">
+                <a href="#">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Đăng xuất
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <header class="header">
+
+                <h2>Student Dashboard</h2>
+
+                <div class="header-right">
+
+                    <div class="notification">
+                        <i class="fa-regular fa-bell"></i>
+                        <span>3</span>
+                    </div>
+
+                    <div class="user">
+                        <img src="https://i.pravatar.cc/50" alt="">
+                        <div>
+                            <h4>Admin</h4>
+                            <small>Quản trị viên</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="content">
+
+                <h2 class="section-title">Tổng quan</h2>
+
+                <!-- CARDS -->
+                <div class="cards">
+
+                    <div class="card">
+                        <div class="card-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <p>Tổng sinh viên</p>
+                            <h3>1.200</h3>
+                            <span class="growth">▲ 12%</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon green">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div>
+                            <p>Lớp học</p>
+                            <h3>48</h3>
+                            <span class="growth">▲ 5%</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon purple">
+                            <i class="fa-solid fa-percent"></i>
+                        </div>
+
+                        <div>
+                            <p>Tỷ lệ chuyên cần</p>
+                            <h3>92.5%</h3>
+                            <span class="growth">▲ 3%</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon orange">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+
+                        <div>
+                            <p>Giảng viên</p>
+                            <h3>64</h3>
+                            <span class="growth">▲ 8%</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-section">
+
+                    <div class="table-header">
+
+                        <h3>Danh sách sinh viên</h3>
+
+                        <div class="actions">
+
+                            <input type="text"
+                                placeholder="Tìm kiếm sinh viên..."
+                                id="searchInput">
+
+                            <button class="btn-filter">
+                                <i class="fa-solid fa-filter"></i>
+                                Lọc
+                            </button>
+
+                            <button class="btn-add" id="openModal">
+                                <i class="fa-solid fa-plus"></i>
+                                Thêm sinh viên
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>MSSV</th>
+                                <th>Họ và tên</th>
+                                <th>Lớp</th>
+                                <th>Email</th>
+                                <th>Điểm TB</th>
+                                <th>Chuyên cần</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+
+                            <tr>
+                                <td>SV001</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>CNTT1</td>
+                                <td>nguyenvana@gmail.com</td>
+                                <td>8.5</td>
+                                <td class="green-text">95%</td>
+                            </tr>
+
+                            <tr>
+                                <td>SV002</td>
+                                <td>Trần Thị B</td>
+                                <td>CNTT2</td>
+                                <td>tranthib@gmail.com</td>
+                                <td>7.8</td>
+                                <td class="green-text">92%</td>
+                            </tr>
+
+                            <tr>
+                                <td>SV003</td>
+                                <td>Lê Văn C</td>
+                                <td>CNTT3</td>
+                                <td>levanc@gmail.com</td>
+                                <td>8.2</td>
+                                <td class="green-text">90%</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer>
+                © 2024 PYU University. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+    <!-- MODAL THÊM SINH VIÊN -->
+<div class="modal" id="studentModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Thêm sinh viên</h2>
+            <span class="close">&times;</span>
+        </div>
+
+        <form id="studentForm">
+
+            <div class="form-group">
+                <label>MSSV</label>
+                <input type="text" id="mssv" required>
+            </div>
+
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input type="text" id="hoten" required>
+            </div>
+
+            <div class="form-group">
+                <label>Lớp</label>
+                <input type="text" id="lop" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Điểm TB</label>
+                <input type="number" step="0.1" id="diem" required>
+            </div>
+
+            <div class="form-group">
+                <label>Chuyên cần (%)</label>
+                <input type="number" id="chuyencan" required>
+            </div>
+
+            <button type="submit" class="btn-save">
+                Lưu sinh viên
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
